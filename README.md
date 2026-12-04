@@ -1,4 +1,4 @@
-# crono-c
+# ccrono
 
 Cronômetro progressivo em C (`ncurses`) com dígitos grandes em blocos (`HH:MM:SS`) exibidos no terminal.
 
