@@ -1,8 +1,8 @@
 # ccrono
 
-Cronômetro progressivo em C (`ncurses`) com dígitos grandes em blocos (`HH:MM:SS`) exibidos no terminal.
+Cronômetro progressivo em C com dígitos grandes em blocos (`HH:MM:SS`) exibidos no terminal.
 
-Funciona em Linux/Unix com GCC e `ncurses`.
+Funciona em Linux/Unix com GCC.
 
 ## Instalação
 
