@@ -4,6 +4,11 @@
 #include <string.h>
 #include <time.h>
 
+// Nome e versão do programa
+//==========================
+#define NOME_PROG "ccrono"
+#define VER_PROG "1.0"
+
 // Mapa dos dígitos de 0 a 9 (grade 3x5)
 //=========================================
 static const bool digitos[10][15] = {
@@ -19,6 +24,8 @@ static const bool digitos[10][15] = {
     {1,1,1, 1,0,1, 1,1,1, 0,0,1, 1,1,1}, // 9
 };
 
+// Cores disponíveis para o cronômetro
+//====================================
 static const int cores[] = {
     COLOR_GREEN, COLOR_CYAN, COLOR_YELLOW,
     COLOR_BLUE, COLOR_MAGENTA, COLOR_RED, COLOR_WHITE
@@ -71,7 +78,9 @@ int main(int argc, char *argv[]) {
         printf("Teclas: [p] pausar/retomar | [r] zerar | [c] cor | [q] sair\n");
         return 0;
     }
-
+    
+    // Configurações iniciais e variáveis de controle
+    //===============================================
     int cor = pegar_cor(argc > 1 ? argv[1] : NULL);
     int idx_cor = 0;
     bool pausado = false;
@@ -79,6 +88,8 @@ int main(int argc, char *argv[]) {
     long decorrido = 0;
     time_t ultimo = time(NULL);
 
+    // Inicialização e configuração da interface ncurses
+    //==================================================
     initscr();
     cbreak();
     noecho();
@@ -92,7 +103,9 @@ int main(int argc, char *argv[]) {
         init_pair(0, -1, -1);
         init_pair(1, -1, cor);
     }
-
+    
+    // Cálculo do tempo decorrido
+    //===========================
     while (rodando) {
         time_t agora = time(NULL);
         if (!pausado && agora > ultimo) {
@@ -105,6 +118,8 @@ int main(int argc, char *argv[]) {
         int m = (int)((total % 3600) / 60);
         int s = (int)(total % 60);
 
+        // Cálculo das dimensões e centralização do cronômetro
+        //====================================================
         int alt, larg;
         getmaxyx(stdscr, alt, larg);
 
@@ -132,9 +147,12 @@ int main(int argc, char *argv[]) {
         desenhar_digito(s % 10, lin, col + 41);
 
         wbkgdset(stdscr, COLOR_PAIR(0));
-        mvprintw(alt - 1, 2, "[p] pausar/retomar  [r] zerar  [c] cor  [q] sair");
+        mvprintw(alt - 1, 2, "%s v%s | [p] Pausar/retomar  [r] Zerar  [c] Cor  [q] Sair",
+         NOME_PROG, VER_PROG);
         refresh();
-
+        
+        // Tratamento dos comandos do teclado
+        //===================================
         int tecla = getch();
         if (tecla == 'q' || tecla == 'Q') {
             rodando = false;
@@ -157,5 +175,12 @@ int main(int argc, char *argv[]) {
     }
 
     endwin();
+
+    // Trata o encerramento do programa
+    //==================================
+    printf("Obrigado por usar %s v%s!\n", NOME_PROG, VER_PROG);
+
+    // Encerra o programa sem erros
+    //=============================
     return 0;
 }
