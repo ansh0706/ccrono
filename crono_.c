@@ -6,7 +6,7 @@
 
 // Nome e versão do programa
 //==========================
-#define NOME_PROG "ccrono"
+#define NOME_PROG "c-crono"
 #define VER_PROG "1.0"
 
 // Mapa dos dígitos de 0 a 9 (grade 3x5)
