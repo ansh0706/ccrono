@@ -1,4 +1,4 @@
-# ccrono
+# c-crono
 
 Cronômetro progressivo em C com dígitos em blocos (`HH:MM:SS`) exibidos no terminal.
 
